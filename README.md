@@ -1,49 +1,31 @@
-# 🧠 Brain Tumor Segmentation with UNet++ and CBAM
+# Brain tumour segmentation with UNet++ and CBAM
 
-A PyTorch-based medical imaging project using a custom UNet++ model enhanced with CBAM (Convolutional Block Attention Module) and deep supervision. Designed for precise segmentation of brain tumor sub-regions: **enhancing tumor (ET)**, **edema (ED)**, and **necrotic core (NCR)**.
+Segments three brain tumour sub-regions in multi-modal MRI (BraTS 2020): enhancing tumour, peritumoral edema and necrotic core. A UNet++ with CBAM attention and deep supervision, trained in PyTorch on Kaggle.
 
----
+## Results (validation set, from the notebook's saved outputs)
 
-## 🚀 Key Features
+| Setup | Dice | IoU |
+|---|---|---|
+| Single model (1 epoch run shown in the notebook) | 0.709 | 0.557 |
+| Checkpoint ensemble + flip test-time augmentation | 0.826 | 0.708 |
 
-- **UNet++ Architecture**: Nested skip connections for better semantic learning
-- **Attention Module**: CBAM (Channel + Spatial) to highlight important features
-- **Deep Supervision**: Multi-scale outputs for improved gradient flow and convergence
-- **Hybrid Loss Function**: Combines Focal Loss, Dice Loss, and BCE to handle class imbalance
-- **Medical-Specific Augmentations**: Rician noise, bias field simulation, intensity perturbations
-- **Optimized Training**: Mixed-precision (AMP), gradient clipping, and OneCycleLR scheduler
+Model size: 8.97M trainable parameters.
 
----
+## How it works
+- **Model:** UNet++ (nested skip connections), 4 input channels (MRI modalities), 3 output masks, 32 base filters
+- **Attention:** CBAM channel + spatial attention blocks
+- **Deep supervision:** losses on several decoder depths for steadier training
+- **Loss:** Focal + Dice + BCE, to handle the small tumour regions
+- **Augmentation:** rotation, flips, brightness/contrast, Gaussian and Rician noise, bias-field simulation
+- **Training:** mixed precision (AMP), gradient clipping, OneCycleLR
+- **Inference:** averages several checkpoints, each with original, horizontal-flip and vertical-flip passes
 
-## 📊 Performance Summary
+## Run it
+1. Open `segmentation-final (1).ipynb` on Kaggle with a GPU.
+2. Add the dataset `brats2020-training-data` (the notebook reads `/kaggle/input/brats2020-training-data/BraTS2020_training_data/content/data`, .h5 slices).
+3. Run all cells. `pip install monai` runs in the first cell.
 
-| Metric       | Single Model | Checkpoint Ensemble |
-|--------------|--------------|---------------------|
-| Dice Score   | 0.82         | 0.84                |
-| IoU          | 0.72         | 0.74                |
+Requirements: Python 3.8+, PyTorch, MONAI, OpenCV, h5py.
 
-*(Based on validation set; update with your actual metrics from `logs/`)*
-
---
-##🧪 Technical Highlights
-✅ Medical Augmentation Pipeline
-python
-Copy
-Edit
-aug = BrainScanAugmentation(p=0.5)
-image, mask = aug(image, mask)  # Applies Rician noise, bias field simulation, etc.
-✅ CBAM: Channel + Spatial Attention
-Improves model focus on relevant anatomical structures through dual attention.
-
-✅ Deep Supervision
-Enables gradient signals at multiple levels for faster, more stable convergence.
-🛠 Requirements
-1)Python 3.8+
-2)PyTorch 1.12+
-3)OpenCV
-4)MONAI
-5)h5py
-
-
-
-
+## License
+MIT
