@@ -13,6 +13,10 @@ Model size: 8.97M trainable parameters. Dice and IoU are pooled over all three m
 
 **Limitation:** the train/validation split is by 2D slice, not by patient, so slices from the same patient can appear in both sets. The validation scores are therefore optimistic. A patient-level split is the next fix.
 
+![Ensemble prediction on one validation slice](docs/sample_prediction.png)
+
+*Ensemble prediction on one validation slice, from the notebook's saved output: the input scan, each predicted region, the ground truth and the combined prediction.*
+
 ## How it works
 - **Model:** UNet++ (nested skip connections), 4 input channels (MRI modalities), 3 output masks, 32 base filters
 - **Attention:** CBAM channel + spatial attention blocks
