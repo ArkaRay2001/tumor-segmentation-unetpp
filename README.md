@@ -9,7 +9,9 @@ Segments three brain tumour sub-regions in multi-modal MRI (BraTS 2020): enhanci
 | Single model (1 epoch run shown in the notebook) | 0.709 | 0.557 |
 | Checkpoint ensemble + flip test-time augmentation | 0.826 | 0.708 |
 
-Model size: 8.97M trainable parameters.
+Model size: 8.97M trainable parameters. Dice and IoU are pooled over all three masks.
+
+**Limitation:** the train/validation split is by 2D slice, not by patient, so slices from the same patient can appear in both sets. The validation scores are therefore optimistic. A patient-level split is the next fix.
 
 ## How it works
 - **Model:** UNet++ (nested skip connections), 4 input channels (MRI modalities), 3 output masks, 32 base filters
@@ -21,11 +23,11 @@ Model size: 8.97M trainable parameters.
 - **Inference:** averages several checkpoints, each with original, horizontal-flip and vertical-flip passes
 
 ## Run it
-1. Open `segmentation-final (1).ipynb` on Kaggle with a GPU.
+1. Open `brats2020_unetpp_cbam.ipynb` on Kaggle with a GPU.
 2. Add the dataset `brats2020-training-data` (the notebook reads `/kaggle/input/brats2020-training-data/BraTS2020_training_data/content/data`, .h5 slices).
-3. Run all cells. `pip install monai` runs in the first cell.
+3. Run all cells.
 
-Requirements: Python 3.8+, PyTorch, MONAI, OpenCV, h5py.
+Requirements: Python 3.10+ and the packages in `requirements.txt` (`pip install -r requirements.txt`; Kaggle has them pre-installed).
 
 ## License
 MIT

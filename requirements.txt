@@ -1,0 +1,9 @@
+# Checked on synthetic data with torch 2.16, torchvision 0.29, numpy 2.5, scikit-image 0.26 (Dec 2026)
+torch>=2.4
+torchvision>=0.19
+numpy
+scipy
+scikit-image
+h5py
+matplotlib
+tqdm
